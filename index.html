@@ -1,0 +1,429 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>PawBridge 2 • Rescue budget planner</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ed;color:#143d37;font:16px/1.45 Arial,sans-serif;margin:0}main{max-width:1180px;margin:auto;padding:0 28px 48px}
+header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid #d5dace}strong{font-size:23px;letter-spacing:-1px}em{font-style:normal;color:#d05332}small,.tiny{font-size:13px}b.tag,.ey{font:700 11px/1.4 Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase}.tag{border:1px solid #bdc9c0;border-radius:40px;padding:6px 11px}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(36px,4.2vw,64px)/1.05 Georgia;letter-spacing:-.04em}h1{margin:28px 0 9px}h2{font-size:36px}h3{font-size:20px;letter-spacing:-.5px}button,input,select{font:inherit;color:inherit;padding:10px 15px;background:white;border:1px solid #cbd6ca;border-radius:12px;font-weight:600;min-height:44px}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:#13816c}button:active{transform:translateY(1px)}input{width:98px}nav{justify-content:flex-start;margin:22px 0}nav label{font-size:14px;font-weight:600}nav select{margin-left:6px}button.on{background:#164c43;color:white}section{display:grid;grid-template-columns:1.95fr 1fr;gap:22px;align-items:start}#grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}article,aside,details{border-radius:20px;background:white;border:1px solid #e1e5dc;padding:17px}article{border:2px solid transparent;position:relative}article.active{border-color:#20775e}article .row{justify-content:flex-start;flex-wrap:nowrap}article svg{width:64px;flex:none}.check{position:absolute;top:12px;right:12px;font-weight:bold;color:#187452}progress{width:100%;height:8px;display:block;margin:14px 0 8px;accent-color:#25866b;border:0}progress::-webkit-progress-bar{background:#edf0ea;border-radius:10px}progress::-webkit-progress-value{background:#399579;border-radius:10px}article footer{display:flex;justify-content:space-between;font-size:13px;margin-top:10px;color:#4c685f}aside{background:#123e37;color:#fbfaeb;padding:24px;position:sticky;top:12px}aside .ey{color:#caec9a}aside h2{margin:9px 0 14px}aside p{font-size:14px;color:#dce9df}aside hr{border:none;border-top:1px solid #497169;margin:14px 0}aside .row{margin:7px 0}aside button{background:#d2f591;border:none;color:#143d37;width:100%;margin:17px 0 8px}button:disabled{opacity:.6;cursor:default}details{margin:15px 0}summary{font-weight:bold}details p,details div{margin-top:10px}#edit label{display:grid;font-size:13px}#edit input{width:100%}#edit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.muted{color:#526d64}#reset{padding:4px 9px;font-size:13px;min-height:34px}a{color:inherit}
+@media(max-width:860px){section{grid-template-columns:1fr}aside{position:static;grid-row:1}main{padding:0 16px 30px}nav{gap:6px}#edit{grid-template-columns:1fr 1fr}}@media(max-width:620px){#grid{grid-template-columns:1fr}header b.tag{font-size:9px}nav label{width:100%}nav select{max-width:72%}}
+select{padding:0 10px;height:44px}aside{min-height:490px} input{font-size:16px}h1{font-size:clamp(34px,4vw,57px);margin:20px 0 6px}nav{margin:17px 0}article{padding:15px}article svg{width:56px}
+#compare{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+#compare button{text-align:left;font-size:13px;font-weight:400;min-width:0;background:#edece3;border-color:transparent}
+#compare .chosen{background:#e1efdb;border:1px solid #267157}
+#compare b{font-size:16px;display:block;margin-bottom:4px}
+#compare span{font:26px Georgia;margin-right:5px}#compare button:hover{border-color:#267157}
+#compare:empty{display:none}
+aside{min-height:0}aside p{line-height:1.45}aside h2{font-size:34px}
+#sponsor{margin-top:20px;padding:20px;border:1px solid #ced9cb;border-radius:18px;background:#e8f0df}
+#sponsor h3{font:26px Georgia}#sponsor progress{height:12px}#pool{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+#pool div{padding:16px;background:#fff;border-radius:12px}#pool b{display:block;font-size:24px}
+#pool small{display:block}#explain{padding:14px;border-radius:12px;background:#fff0d9;font-size:14px;margin-bottom:13px}
+aside button.more{color:white;background:transparent;border:1px solid #83ab9d;margin-top:8px}
+#detail{margin-top:8px;font-size:14px}article.active{background:#fdfff9}
+#desk{border:0;background:none;font-size:14px;text-decoration:underline}button:focus-visible,select:focus-visible{outline:3px solid #d05332}
+#sponsor summary{font-size:14px}#sponsor details{padding:13px}
+@media(max-width:860px){#compare{grid-template-columns:1fr;gap:4px}#compare button{padding:8px 12px}#compare b{display:inline;margin-right:10px}#compare span{font-size:18px}#pool{grid-template-columns:1fr}#pool div{padding:10px}#sponsor{padding:14px}#compare button small{display:block}nav label{display:flex;align-items:center;justify-content:space-between;width:100%}nav select{width:64%}#money{width:64%}nav button{flex:1}aside{padding:18px}h1{font-size:36px}}
+#evidence{background:none;border:none;text-decoration:underline;font-size:14px}
+dialog{border:0;border-radius:24px;width:min(92%,850px);color:#143d37;padding:28px;background:#fafaf4}dialog::backdrop{background:#0c3532bd}dialog h2{margin:8px 0 14px}dialog p{margin:12px 0}#plot,#errors{margin:16px 0}#plot{background:white;border-radius:16px;padding:14px}
+.axis{display:grid;grid-template-columns:115px 1fr 128px;gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid #e4e7e0}.axis>:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.strip{position:relative;height:26px;background:linear-gradient(to right,transparent 49.8%,#a5ada5 49.8% 50.2%,transparent 50.2%)}
+.strip div{height:5px;top:11px;position:absolute;border-radius:5px}
+.strip i{width:13px;height:13px;background:#123e37;position:absolute;top:7px;margin-left:-6px;border-radius:50%}
+@media(max-width:620px){dialog{padding:15px;width:98%}.axis{grid-template-columns:76px 1fr 60px;font-size:11px;gap:4px}#errors .axis{grid-template-columns:72px 1fr 92px;font-size:10px}#plot{padding:4px}#evidence,#desk{padding:4px 7px}dialog h2{font-size:29px}}
+</style>
+<main><header><strong><em>✳</em> PawBridge <small>02</small></strong><b class=tag>Simulation · no payments</b><div><button id=evidence>Model tests</button><button id=desk>Sponsor desk ↓</button><button id=reset>Reset demo</button></div></header>
+<h1>Where can <em id=headBudget>RM40</em> change the outcome?</h1>
+<p class=muted>Help a shelter close gaps that other donors may miss. Extra targets are those expected to miss their deadline without your gift. All cases are fictional.</p>
+<nav><label>Budget (RM) <input id=money type=number value=40 min=5 max=500 step=5></label>
+<button data-v=20>20</button><button data-v=40>40</button><button data-v=60>60</button>
+<label>Support <select id=kind><option>All pets</option><option>Cats</option><option>Dogs</option></select></label>
+<label>Strategy <select id=policy><option>Risk-aware</option><option>Smallest gap</option><option>Deadline first</option></select></label><label>Gift pace <select id=pace><option>Steady</option><option>Variable</option></select></label></nav><div id=compare aria-label="Plan comparison"></div>
+<section><div><div id=explain></div><div id=grid></div>
+<details id=lab><summary>Rescuer lab · change a case</summary><p class=tiny>Try a different deadline or donation history. One unit is RM5. Deadlines are whole days. These changes stay in this tab.</p><div><select aria-label="Edit case" id=pet></select></div><div id=edit></div><div class=row><button id=apply>Update case</button><span role=status id=error></span></div></details>
+<details><summary>How we estimate risk</summary><p>Risk is the chance a case misses its target without this gift. We combine recent RM5 units with a common starting rate learned from 4,000 synthetic cases. The planner compares all affordable bundles using dynamic programming. It maximizes expected extra completions. This is a funding estimate, not a medical assessment. Steady assumes the past rate continues. Variable combines ten possible changes in pace, fitted on 12,000 separate synthetic examples. It is a sensitivity check. Switching modes does not reveal which future will occur.</p><p id=stats></p><p>Each case has a separate, simulated sponsor pledge released only when its remaining gap closes. Partial gifts are outside this demo. Leftover money stays with you. The model assumes other donations do not change in response.</p></details></div><aside id=bill aria-live=polite></aside></section>
+<div id=sponsor tabindex="-1"><div class=row><h3>Sponsor desk</h3><button id=back>Back to planner ↑</button></div>
+<p class=muted>Each fictional pledge is reserved for one case. A completed gift releases it once. No payments are processed.</p>
+<div id=pool></div><progress id=meter max=1 value=0 aria-label="Released share of reserved funds"></progress>
+<div id=detail></div><details><summary>Reconcile pledges by case</summary><div id=history></div></details>
+<div class=row><button id=export>Save simulated ledger (CSV)</button><small>Session only · no personal data</small></div></div>
+<p class="tiny muted">Offline demo · No accounts, cookies, payment details or network requests. Reset clears all simulated activity.</p></main>
+<dialog id=proof aria-labelledby=proofTitle>
+<div class=row><b class=ey>10,000 synthetic boards · 60,000 cases</b><form method=dialog><button>Close ×</button></form></div>
+<h2 id=proofTitle>When does the plan change?</h2>
+<p>Each dot is the difference in extra targets per board, variable minus steady. Lines show 95% paired bootstrap intervals. A line crossing zero leaves the direction uncertain.</p>
+<div id=plot></div>
+<p class=tiny>Each row tests the same two policies on 2,000 fresh boards. Brier score measures probability error. Smaller is better. The variable model learned from 12,000 separate cases.</p>
+<div id=errors></div>
+<p class=tiny>Simulated results only. No measured donation lift. The sponsor amounts do not affect ranking.</p>
+</dialog>
+<script>
+const model={
+  "shape": 1.5725678103758656,
+  "rate": 0.758177193514089,
+  "scores": [
+    {
+      "vs_plugin_ci": [
+        0.0073,
+        0.0313
+      ],
+      "scenario": "stable",
+      "boards": 1500,
+      "incremental": [
+        0.8773,
+        1.0987,
+        1.2607,
+        1.2793,
+        1.3673
+      ],
+      "paired_ci": [
+        0.3747,
+        0.43
+      ],
+      "brier": [
+        0.12395,
+        0.11082
+      ],
+      "calibration": [
+        [
+          2187,
+          0.0619,
+          0.0599
+        ],
+        [
+          1060,
+          0.2975,
+          0.3113
+        ],
+        [
+          1009,
+          0.5049,
+          0.5233
+        ],
+        [
+          1294,
+          0.7057,
+          0.7117
+        ],
+        [
+          3450,
+          0.9468,
+          0.9533
+        ]
+      ],
+      "worse": 39,
+      "failure": [
+        {
+          "budget": 7,
+          "gap": [
+            4,
+            1,
+            9,
+            7,
+            6,
+            3
+          ],
+          "risk": [
+            0.0,
+            0.178,
+            1.0,
+            0.008,
+            0.895,
+            0.245
+          ],
+          "would_miss": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            true
+          ],
+          "smallest": [
+            1,
+            5
+          ],
+          "model": [
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "vs_plugin_ci": [
+        -0.0087,
+        0.016
+      ],
+      "scenario": "shock",
+      "boards": 1500,
+      "incremental": [
+        1.0973,
+        1.2053,
+        1.3427,
+        1.3467,
+        1.52
+      ],
+      "paired_ci": [
+        0.2186,
+        0.2813
+      ],
+      "brier": [
+        0.18128,
+        0.16279
+      ],
+      "calibration": [
+        [
+          2219,
+          0.0588,
+          0.2204
+        ],
+        [
+          1084,
+          0.2979,
+          0.4797
+        ],
+        [
+          1039,
+          0.5046,
+          0.5987
+        ],
+        [
+          1297,
+          0.7042,
+          0.7648
+        ],
+        [
+          3361,
+          0.9468,
+          0.9217
+        ]
+      ],
+      "worse": 108,
+      "failure": [
+        {
+          "budget": 7,
+          "gap": [
+            3,
+            4,
+            9,
+            2,
+            7,
+            4
+          ],
+          "risk": [
+            0.584,
+            0.47,
+            1.0,
+            0.05,
+            0.953,
+            0.586
+          ],
+          "would_miss": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "smallest": [
+            3,
+            0
+          ],
+          "model": [
+            0,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "multipliers": [
+    0.06,
+    0.15,
+    0.3,
+    0.55,
+    0.8,
+    1.0,
+    1.5,
+    2.25,
+    4.0,
+    8.0
+  ],
+  "weights": [
+    2.844417726697096e-17,
+    0.128635347663378,
+    9.037373392643316e-17,
+    0.42905454913624924,
+    0.17284955556774478,
+    8.422834408339988e-17,
+    0.04733554689465305,
+    0.22212500073797486,
+    9.925977616932654e-18,
+    0.0
+  ],
+  "shift": [
+    {
+      "regime": "steady",
+      "boards": 2000,
+      "brier_v1": 0.113467,
+      "brier_variable": 0.127267,
+      "extra_v1": 1.255,
+      "extra_variable": 1.2355,
+      "delta": -0.0195,
+      "lo": -0.0285,
+      "hi": -0.01,
+      "wins": 33,
+      "losses": 71,
+      "cold_brier_v1": 0.162436,
+      "cold_brier_variable": 0.172645
+    },
+    {
+      "regime": "volatile",
+      "boards": 2000,
+      "brier_v1": 0.159331,
+      "brier_variable": 0.145596,
+      "extra_v1": 1.344,
+      "extra_variable": 1.353,
+      "delta": 0.009,
+      "lo": -0.0025,
+      "hi": 0.0195,
+      "wins": 66,
+      "losses": 49,
+      "cold_brier_v1": 0.191966,
+      "cold_brier_variable": 0.183868
+    },
+    {
+      "regime": "slowdown",
+      "boards": 2000,
+      "brier_v1": 0.182639,
+      "brier_variable": 0.124579,
+      "extra_v1": 1.695,
+      "extra_variable": 1.754,
+      "delta": 0.059,
+      "lo": 0.048,
+      "hi": 0.071012,
+      "wins": 122,
+      "losses": 10,
+      "cold_brier_v1": 0.181153,
+      "cold_brier_variable": 0.140267
+    },
+    {
+      "regime": "viral",
+      "boards": 2000,
+      "brier_v1": 0.242202,
+      "brier_variable": 0.279075,
+      "extra_v1": 0.6275,
+      "extra_variable": 0.594,
+      "delta": -0.0335,
+      "lo": -0.044012,
+      "hi": -0.023,
+      "wins": 21,
+      "losses": 90,
+      "cold_brier_v1": 0.25504,
+      "cold_brier_variable": 0.298485
+    },
+    {
+      "regime": "interruption",
+      "boards": 2000,
+      "brier_v1": 0.167425,
+      "brier_variable": 0.16568,
+      "extra_v1": 1.3265,
+      "extra_variable": 1.3325,
+      "delta": 0.006,
+      "lo": -0.0065,
+      "hi": 0.0185,
+      "wins": 63,
+      "losses": 64,
+      "cold_brier_v1": 0.207156,
+      "cold_brier_variable": 0.203291
+    }
+  ]
+};
+const seed=[['Miso','Cats','Wound care',3,1,1,4,4],['Bumi','Dogs','Recovery meals',2,1,14,4,2],['Kaya','Dogs','Clinic follow-up',5,2,0,3,6],['Pip','Cats','Foster supplies',1,3,8,4,1],['Roti','Cats','Transport',4,1,2,2,3],['Luna','Dogs','Rehab sessions',7,4,0,0,5]];
+const $=id=>document.getElementById(id),rm=x=>'RM'+5*x, pct=x=>(100*x).toFixed(1)+'%';
+let cases,plan,done,total,ledger;
+const names=['Steady','Volatile','Slowdown','Viral','Interruption'];
+const position=x=>50+x*600;
+$('plot').innerHTML='<div class="axis tiny"><b>Gift pattern</b><div class=row><span>← Steady wins</span><span>Variable wins →</span></div><b>Change</b></div>'+model.shift.map((s,i)=>`<div class=axis><b>${names[i]}</b><div class=strip><div style="left:${position(s.lo)}%;width:${600*(s.hi-s.lo)}%;background:${s.lo>0?'#087662':s.hi<0?'#b44828':'#717b77'}"></div><i style="left:${position(s.delta)}%"></i></div><span>${s.delta>0?'+':''}${s.delta.toFixed(4)}</span></div>`).join('');
+$('errors').innerHTML='<div class="axis tiny"><b>Gift pattern</b><b>Steady Brier → Variable Brier</b><b>95% interval¹</b></div>'+model.shift.map((s,i)=>`<div class="axis tiny"><span>${names[i]}</span><span>${s.brier_v1.toFixed(4)} → ${s.brier_variable.toFixed(4)}</span><span>[${s.lo.toFixed(4)}, ${s.hi.toFixed(4)}]</span></div>`).join('')+'<small>¹ Interval for the change in extra targets per board, as plotted above.</small>';
+$('evidence').onclick=()=>$('proof').showModal()
+
+function risk(c,z=1){
+ const a=model.shape+c.k,b=model.rate+c.t,p=b/(b+c.h*z);
+ let term=p**a,sum=term;
+ for(let j=1;j<c.g;j++){term*=(a+j-1)/j*(1-p);sum+=term}
+ return Math.min(1,sum)
+}
+function variable(c){return model.weights.reduce((v,w,i)=>v+w*risk(c,model.multipliers[i]),0)}
+function pool(){
+ const raised=cases.filter(c=>done.has(c.id)),sum=(xs,k)=>xs.reduce((s,c)=>s+c[k],0);
+ let all=sum(cases,'m'),paid=sum(raised,'m'),gift=sum(raised,'g');
+ $('pool').innerHTML=[['Total sponsor commitments',all],['Released to rescues',paid],['Still reserved',all-paid]].map(([l,x])=>`<div><small>${l}</small><b>${rm(x)}</b></div>`).join('');
+ $('meter').value=all?paid/all:0;
+ $('detail').textContent=rm(gift)+' in simulated gifts + '+rm(paid)+' in sponsor releases = '+rm(total)+' gross for care. '+done.size+' of 6 cases closed.';
+ $('history').innerHTML=cases.map(c=>`<div class=row><b>${c.name}</b><span>${rm(c.m)} · ${done.has(c.id)?'Released':'Reserved'}</span></div>`).join('');
+}
+$('export').onclick=()=>{
+ const rows=['simulation,case,gift_RM,reserved_RM,released_RM,receipt',...cases.map(c=>['DEMO',c.name,c.receipt?5*c.g:0,c.receipt?0:5*c.m,c.receipt?5*c.m:0,c.receipt||''].join(','))];
+ const link=document.createElement('a');link.download='PawBridge-simulation.csv';link.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)
+}
+$('desk').onclick=()=>{$('sponsor').focus();$('sponsor').scrollIntoView()}
+$('back').onclick=()=>{window.scrollTo(0,0);$('money').focus({preventScroll:true})}
+function pick(xs,B,mode){
+ let left=B;
+ if(mode)return [...xs].sort((x,y)=>mode===1?x.g-y.g:x.h-y.h).filter(c=>{if(c.g>left)return false;left-=c.g;return true});
+ let d=Array.from({length:B+1},()=>({v:0,q:[]}));
+ for(let c of xs)for(let j=B;j>=c.g;j--){
+ let z=d[j-c.g];if(z.v+c.p>d[j].v)d[j]={v:z.v+c.p,q:z.q.concat(c)}
+ }
+ return d[B].q
+}
+function face(c){
+ const i=c.id,cat=c.type==='Cats',fur=['#ec9651','#a96a42','#e6b765','#788992','#d88348','#433939'][i];
+ return `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" rx="23" fill="${['#ffe7bf','#d2ece4','#f8e1cc','#e8e2f8','#fbe0dd','#e3eaca'][i]}"/>
+ <g transform="rotate(${i%2?7:-6} 40 40)"><path fill="${fur}" d="${cat?'M12 43L13 10 31 23Q40 20 49 23L67 10 68 43Q71 68 40 69Q10 68 12 43':'M14 42Q12 15 40 16Q68 15 66 42Q67 69 40 69Q12 69 14 42'}"/>
+ ${cat?'<path fill="#f4bcb0" d="M17 17L26 25 17 30M63 17L54 25 63 30"/>':'<path fill="#664139" d="M28 19Q4 14 5 50Q15 65 28 19M52 19Q76 14 75 50Q65 65 52 19"/>'}
+ <ellipse cx="40" cy="54" rx="16" ry="12" fill="#fff2db"/><g fill="#202b2b"><circle cx="28" cy="40" r="3.5"/><circle cx="52" cy="40" r="3.5"/><path d="M34 48Q40 45 46 48Q40 59 34 48"/></g><path d="M33 56Q37 60 40 54Q43 60 47 56" stroke="#392f2c" fill="none" stroke-width="2"/></g></svg>`
+}
+function render(){
+ const n=$('money').valueAsNumber,B=n/5,valid=Number.isInteger(B)&&B>=1&&B<=100;
+ document.querySelectorAll('[data-v]').forEach(b=>b.className=+b.dataset.v===n?'on':'');
+ let xs=cases.filter(c=>$('kind').selectedIndex===0||c.type===$('kind').value);
+ $('headBudget').textContent=valid?rm(B):'a gift';
+ cases.forEach(c=>{c.base=risk(c);c.alt=variable(c);c.p=$('pace').selectedIndex?c.alt:c.base});
+ pool();
+ const open=xs.filter(c=>!done.has(c.id));
+ const compare=valid?[0,1,2].map(i=>pick(open,B,i)):[];
+ const metric=(q,key)=>q.reduce((v,c)=>v+c[key],0);
+ const labels=['Risk-aware','Smallest gap','Deadline first'];
+ $('compare').innerHTML=valid&&compare.some(q=>q.length)?compare.map((q,i)=>`<button data-mode="${i}" aria-pressed="${i===$('policy').selectedIndex}" class="${i===$('policy').selectedIndex?'chosen':''}"><b>${labels[i]} · ${rm(metric(q,'g')+metric(q,'m'))} gross</b><span>${metric(q,'p').toFixed(2)}</span> expected extra targets<small> · ${q.length} funded</small></button>`).join(''):'';
+ document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{$('policy').selectedIndex=+btn.dataset.mode;render();document.querySelector('[data-mode="'+btn.dataset.mode+'"]').focus({preventScroll:true})});
+ plan=valid?pick(xs.filter(c=>!done.has(c.id)),B,$('policy').selectedIndex):[];
+ const selected=plan.slice().sort((a,b)=>b.p-a.p)[0];
+ $('explain').textContent=!valid?'Choose an amount in RM5 steps.':!selected?(open.length?'Smallest available gap is '+rm(Math.min(...open.map(c=>c.g)))+'.':'All matching cases are funded.'):(`${selected.name} needs ${rm(selected.g)} within ${selected.h} day${selected.h===1?'':'s'}. ${selected.t?selected.k+' units of RM5 arrived in '+selected.t+' days.':'No history yet. Using the shared prior.'} Chance of missing the goal without your gift: ${pct(selected.p)}.`);
+ $('grid').innerHTML=xs.map(c=>`<article class="${plan.includes(c)?'active':''}"><span class=check>${done.has(c.id)?'Closed':plan.includes(c)?'✓':''}</span><div class=row>${face(c)}<div><h3>${c.name}</h3><small>${c.purpose}</small></div></div><progress aria-label="Risk of missing goal" max=1 value="${done.has(c.id)?0:c.p}"></progress><div class=row><b>${done.has(c.id)?'Funded':rm(c.g)+' gap'}</b><small>· ${done.has(c.id)?'Pledge released':pct(c.p)+' miss risk'+(c.t===0?' · new':'')}</small></div><footer><span>${c.h}d left</span><span>+ ${rm(c.m)} sponsor</span></footer></article>`).join('');
+ const other=$('pace').selectedIndex?'base':'alt';
+ const altPlan=valid?pick(open.map(c=>({...c,p:c[other]})),B,$('policy').selectedIndex):[];
+ const altText=altPlan.map(c=>c.name).join(' + ');
+ const sum=f=>plan.reduce((v,c)=>v+c[f],0),gift=sum('g'),bonus=sum('m');
+ $('bill').innerHTML=`<div class=ey>${$('policy').value} · your plan</div><h2>${rm(gift+bonus)} for care</h2>`+
+ (!valid?'<p>Enter RM5–500 in steps of RM5.</p>':!plan.length?'<p>No open case fits. Increase the budget or change the filter.</p>':
+ `<p>${plan.length} targets in plan · ${sum('p').toFixed(2)} expected extra completions vs. no gift</p><hr>`+plan.map(c=>`<div class=row><b>${c.name}</b><span>${rm(c.g)} + ${rm(c.m)} sponsor</span></div>`).join('')+
+ `<hr><div class=row>Your gift <b>${rm(gift)}</b></div><div class=row>Sponsor pledges <b>${rm(bonus)}</b></div><p>${rm(B-gift)} stays with you. Gross amounts before fees.</p><button id=give>Simulate gift →</button><hr><div class=ey>What if the pace changes?</div><p>${$('pace').selectedIndex?'Steady':'Variable'} pace · ${altText} · ${metric(altPlan,'p').toFixed(2)} expected extra targets.</p><button class=more id=switch>Switch pace</button>`)+
+ `<hr><div class=ey>Rescue ledger · simulated</div><div class=row><span>${done.size} of 6 closed</span><b>${rm(total)}</b></div><p>${ledger.join('<br>')||'No gifts yet. No money will move.'}</p>`;
+ if($('switch'))$('switch').onclick=()=>{$('pace').selectedIndex=1-$('pace').selectedIndex;render()};
+ if($('give'))$('give').onclick=()=>{if(!plan.length||plan.some(c=>done.has(c.id)))return;
+ plan.forEach(c=>{done.add(c.id);c.receipt=ledger.length+1});total+=gift+bonus;ledger.push(plan.map(c=>c.name).join(' + ')+' · '+rm(gift)+' gift + '+rm(bonus)+' pledged');$('money').value='';render();$('headBudget').textContent=rm(gift);$('explain').textContent='Receipt recorded. The funded cases are now closed. Choose a new budget to continue.';loadCase();$('bill').innerHTML=`<div class=ey>Simulated receipt · #${ledger.length}</div><h2>${rm(gift+bonus)} for care</h2><p>No money moved. Each pledge was counted once.</p><hr><div class=row>Your gift <b>${rm(gift)}</b></div><div class=row>Sponsor release <b>${rm(bonus)}</b></div><hr><p>${ledger.join('<br>')}</p><hr><div class=row>Session total <b>${rm(total)}</b></div><p>${done.size} of 6 cases funded. ${rm(B-gift)} left from this budget.</p><button id=again disabled>Plan another gift</button>`;const next=$('again');next.onclick=()=>{$('money').value=n;render()};setTimeout(()=>next.disabled=false,800)}
+}
+const fields=[['Gap (RM)',5,100,5],['Days left',1,30,1],['Units seen',0,100,1],['Days seen',0,30,1],['Pledge (RM)',0,100,5]];
+function loadCase(){
+ let c=cases[$('pet').selectedIndex];$('error').textContent=done.has(c.id)?'Already funded. Reset to edit.':'';
+ $('apply').disabled=done.has(c.id);
+ $('edit').innerHTML=fields.map(([l,min,max,step],i)=>`<label>${l}<input type=number required min=${min} max=${max} step=${step} value=${[5*c.g,c.h,c.k,c.t,5*c.m][i]}></label>`).join('')
+}
+$('apply').onclick=()=>{let inputs=[...$('edit').querySelectorAll('input')], [g,h,k,t,m]=inputs.map(e=>e.valueAsNumber);
+ if(!inputs.every(e=>e.reportValidity())||(!t&&k)){ $('error').textContent='Check ranges. Zero days requires zero units.';return }
+ Object.assign(cases[$('pet').selectedIndex],{g:g/5,h,k,t,m:m/5});render();$('error').textContent='Updated. Plan recalculated.'};
+function reset(){document.querySelectorAll("details").forEach(e=>e.open=false);cases=seed.map(([name,type,purpose,g,h,k,t,m],id)=>({name,type,purpose,g,h,k,t,m,id}));done=new Set;total=0;ledger=[];$('money').value=40;$('pace').selectedIndex=$('policy').selectedIndex=$('kind').selectedIndex=0;$('pet').innerHTML=cases.map(c=>'<option>'+c.name+'</option>').join('');loadCase();render()}
+$('pet').onchange=loadCase;$('reset').onclick=reset;['money','kind','policy','pace'].forEach(x=>$(x).oninput=render);document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$('money').value=b.dataset.v;render()});
+$('stats').textContent=model.scores.map(s=>s.scenario+' · '+s.boards+' synthetic boards · '+s.incremental[3]+' extra completions vs '+s.incremental[0]+' for smallest gap.').join(' ')+' These results use the steady predictor. On fresh volatile data the variable predictor lowered probability error but showed no clear gain in additional targets. All outcomes are simulated.';reset()
+</script></html>
