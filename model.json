@@ -1,0 +1,283 @@
+{
+  "shape": 1.5725678103758656,
+  "rate": 0.758177193514089,
+  "scores": [
+    {
+      "vs_plugin_ci": [
+        0.0073,
+        0.0313
+      ],
+      "scenario": "stable",
+      "boards": 1500,
+      "incremental": [
+        0.8773,
+        1.0987,
+        1.2607,
+        1.2793,
+        1.3673
+      ],
+      "paired_ci": [
+        0.3747,
+        0.43
+      ],
+      "brier": [
+        0.12395,
+        0.11082
+      ],
+      "calibration": [
+        [
+          2187,
+          0.0619,
+          0.0599
+        ],
+        [
+          1060,
+          0.2975,
+          0.3113
+        ],
+        [
+          1009,
+          0.5049,
+          0.5233
+        ],
+        [
+          1294,
+          0.7057,
+          0.7117
+        ],
+        [
+          3450,
+          0.9468,
+          0.9533
+        ]
+      ],
+      "worse": 39,
+      "failure": [
+        {
+          "budget": 7,
+          "gap": [
+            4,
+            1,
+            9,
+            7,
+            6,
+            3
+          ],
+          "risk": [
+            0.0,
+            0.178,
+            1.0,
+            0.008,
+            0.895,
+            0.245
+          ],
+          "would_miss": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            true
+          ],
+          "smallest": [
+            1,
+            5
+          ],
+          "model": [
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "vs_plugin_ci": [
+        -0.0087,
+        0.016
+      ],
+      "scenario": "shock",
+      "boards": 1500,
+      "incremental": [
+        1.0973,
+        1.2053,
+        1.3427,
+        1.3467,
+        1.52
+      ],
+      "paired_ci": [
+        0.2186,
+        0.2813
+      ],
+      "brier": [
+        0.18128,
+        0.16279
+      ],
+      "calibration": [
+        [
+          2219,
+          0.0588,
+          0.2204
+        ],
+        [
+          1084,
+          0.2979,
+          0.4797
+        ],
+        [
+          1039,
+          0.5046,
+          0.5987
+        ],
+        [
+          1297,
+          0.7042,
+          0.7648
+        ],
+        [
+          3361,
+          0.9468,
+          0.9217
+        ]
+      ],
+      "worse": 108,
+      "failure": [
+        {
+          "budget": 7,
+          "gap": [
+            3,
+            4,
+            9,
+            2,
+            7,
+            4
+          ],
+          "risk": [
+            0.584,
+            0.47,
+            1.0,
+            0.05,
+            0.953,
+            0.586
+          ],
+          "would_miss": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            false
+          ],
+          "smallest": [
+            3,
+            0
+          ],
+          "model": [
+            0,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "multipliers": [
+    0.06,
+    0.15,
+    0.3,
+    0.55,
+    0.8,
+    1.0,
+    1.5,
+    2.25,
+    4.0,
+    8.0
+  ],
+  "weights": [
+    2.844417726697096e-17,
+    0.128635347663378,
+    9.037373392643316e-17,
+    0.42905454913624924,
+    0.17284955556774478,
+    8.422834408339988e-17,
+    0.04733554689465305,
+    0.22212500073797486,
+    9.925977616932654e-18,
+    0.0
+  ],
+  "shift": [
+    {
+      "regime": "steady",
+      "boards": 2000,
+      "brier_v1": 0.113467,
+      "brier_variable": 0.127267,
+      "extra_v1": 1.255,
+      "extra_variable": 1.2355,
+      "delta": -0.0195,
+      "lo": -0.0285,
+      "hi": -0.01,
+      "wins": 33,
+      "losses": 71,
+      "cold_brier_v1": 0.162436,
+      "cold_brier_variable": 0.172645
+    },
+    {
+      "regime": "volatile",
+      "boards": 2000,
+      "brier_v1": 0.159331,
+      "brier_variable": 0.145596,
+      "extra_v1": 1.344,
+      "extra_variable": 1.353,
+      "delta": 0.009,
+      "lo": -0.0025,
+      "hi": 0.0195,
+      "wins": 66,
+      "losses": 49,
+      "cold_brier_v1": 0.191966,
+      "cold_brier_variable": 0.183868
+    },
+    {
+      "regime": "slowdown",
+      "boards": 2000,
+      "brier_v1": 0.182639,
+      "brier_variable": 0.124579,
+      "extra_v1": 1.695,
+      "extra_variable": 1.754,
+      "delta": 0.059,
+      "lo": 0.048,
+      "hi": 0.071012,
+      "wins": 122,
+      "losses": 10,
+      "cold_brier_v1": 0.181153,
+      "cold_brier_variable": 0.140267
+    },
+    {
+      "regime": "viral",
+      "boards": 2000,
+      "brier_v1": 0.242202,
+      "brier_variable": 0.279075,
+      "extra_v1": 0.6275,
+      "extra_variable": 0.594,
+      "delta": -0.0335,
+      "lo": -0.044012,
+      "hi": -0.023,
+      "wins": 21,
+      "losses": 90,
+      "cold_brier_v1": 0.25504,
+      "cold_brier_variable": 0.298485
+    },
+    {
+      "regime": "interruption",
+      "boards": 2000,
+      "brier_v1": 0.167425,
+      "brier_variable": 0.16568,
+      "extra_v1": 1.3265,
+      "extra_variable": 1.3325,
+      "delta": 0.006,
+      "lo": -0.0065,
+      "hi": 0.0185,
+      "wins": 63,
+      "losses": 64,
+      "cold_brier_v1": 0.207156,
+      "cold_brier_variable": 0.203291
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+scenario,monthly_users,gifts,average_RM,sponsor_total_RM,gross_RM,assumed_payment_fees_RM,static_demo_host_RM,browser_inference_RM,net_before_operations_RM
+No uptake,1000,0,0,0,0,0,0,0,0
+Low,1000,10,20,50,250,16,0,0,234
+No sponsor,1000,30,30,0,900,57,0,0,843
+Base,1000,30,30,300,1200,57,0,0,1143
+High,1000,60,40,900,3300,132,0,0,3168
